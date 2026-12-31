@@ -46,7 +46,7 @@ Backward-compatible aliases are still accepted:
 
 ## Building and flashing
 
-Requires the Rust toolchain from `rust-toolchain.toml` and the [ESP-IDF](https://github.com/espressif/esp-idf) build environment. The default ESP32-C3 target uses `nightly`; the ESP-WROOM-32/Xtensa target uses the `esp` toolchain. Install [espflash](https://github.com/esp-rs/espflash) for flashing and OTA image creation.
+Requires the Rust toolchain from `rust-toolchain.toml` and the [ESP-IDF](https://github.com/espressif/esp-idf) build environment. Both targets use Espressif's `esp` toolchain. The ESP-IDF version (v6.1.1) is set in `.cargo/config.toml`, and the first build downloads it. Install [espflash](https://github.com/esp-rs/espflash) for flashing and OTA image creation.
 
 ```bash
 # Build release firmware (default target: esp32-c3)
@@ -55,7 +55,7 @@ cargo build -r
 # Build, flash, and monitor (ESP32-C3; runs cargo run -r)
 ./flash_c3
 
-# Build, flash, and monitor (ESP-WROOM-32 / Xtensa; uses cargo +esp)
+# Build, flash, and monitor (ESP-WROOM-32 / Xtensa)
 ./flash_wroom32
 
 # Create OTA firmware images
@@ -63,7 +63,7 @@ cargo build -r
 ./make_ota_image_wroom32
 
 # Manual WROOM-32 build (equivalent feature/target flags)
-MCU=esp32 cargo +esp build -r --target xtensa-esp32-espidf --no-default-features --features esp-wroom-32
+MCU=esp32 cargo build -r --target xtensa-esp32-espidf --no-default-features --features esp-wroom-32
 ```
 
 Default WiFi credentials can be overridden at build time via `WIFI_SSID` and `WIFI_PASS`.
@@ -77,7 +77,7 @@ cargo check
 cargo test --no-run
 cargo fmt
 cargo clippy --all-targets
-MCU=esp32 cargo +esp clippy --target xtensa-esp32-espidf --no-default-features --features esp-wroom-32
+MCU=esp32 cargo clippy --target xtensa-esp32-espidf --no-default-features --features esp-wroom-32
 ```
 
 There is no dedicated `tests/` directory yet. Add unit tests next to the code they cover, especially for configuration parsing, serialization, and validation. Plain `cargo test` uses the ESP runner and may try to flash hardware; use `cargo test --no-run` when you only need to verify test compilation.
@@ -89,7 +89,7 @@ cargo update --dry-run
 cargo outdated --root-deps-only
 ```
 
-`Cargo.lock` is committed for reproducible firmware builds. Compatible lockfile updates can be applied with `cargo update`; semver-incompatible crate upgrades should be checked with a normal build before committing.
+`Cargo.lock` is committed for reproducible firmware builds. Compatible lockfile updates can be applied with `cargo update`; semver-incompatible crate upgrades should be checked with a normal build before committing. `libc` is pinned for ESP-IDF; see the comment in `Cargo.toml`.
 
 ## Configuration
 

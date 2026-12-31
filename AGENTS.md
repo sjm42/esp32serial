@@ -13,23 +13,23 @@ This repository is a single Rust crate for ESP32 serial-to-TCP firmware.
 - `make_ota_image_c3`, `make_ota_image_wroom32`: helper scripts for generating OTA images.
 
 ## Build, Test, and Development Commands
-Use the Rust toolchain from `rust-toolchain.toml` and an ESP-IDF environment. The default ESP32-C3 target uses `nightly`; the ESP-WROOM-32/Xtensa target uses the `esp` toolchain.
+Use the Rust toolchain from `rust-toolchain.toml` and an ESP-IDF environment. Both targets use Espressif's `esp` toolchain and ESP-IDF v6.1.1, set in `.cargo/config.toml`. Keep the `libc` pin; see the comment in `Cargo.toml`.
 
 - `cargo build -r`: build firmware for the default target/feature (`esp32-c3`).
 - `./flash_c3`: build, flash, and monitor the default ESP32-C3 target via `cargo run -r`.
-- `./flash_wroom32`: build, flash, and monitor the ESP-WROOM-32 target via `cargo +esp run`.
+- `./flash_wroom32`: build, flash, and monitor the ESP-WROOM-32 target via `cargo run`.
 - `./make_ota_image_c3`: build and export `firmware-c3.bin` with `espflash`.
 - `./make_ota_image_wroom32`: build and export `firmware-wroom32.bin` with `espflash`.
 - `cargo check`: fast compile check during development.
 - `cargo test --no-run`: compile test artifacts without invoking the ESP flashing runner.
 - `cargo fmt`: format Rust code.
 - `cargo clippy --all-targets`: lint the default ESP32-C3 feature set.
-- `MCU=esp32 cargo +esp clippy --target xtensa-esp32-espidf --no-default-features --features esp-wroom-32`: lint the ESP-WROOM-32 feature set.
+- `MCU=esp32 cargo clippy --target xtensa-esp32-espidf --no-default-features --features esp-wroom-32`: lint the ESP-WROOM-32 feature set.
 - `cargo update --dry-run`: check whether compatible lockfile updates are available.
 - `cargo outdated --root-deps-only`: check direct dependencies for newer incompatible releases.
 
 Example alternate target build:
-`MCU=esp32 cargo +esp build -r --target xtensa-esp32-espidf --no-default-features --features esp-wroom-32`
+`MCU=esp32 cargo build -r --target xtensa-esp32-espidf --no-default-features --features esp-wroom-32`
 
 `Cargo.lock` is committed for reproducible firmware builds. Apply compatible updates with `cargo update`; treat semver-incompatible direct dependency upgrades as code changes that need a normal build.
 

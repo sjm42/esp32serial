@@ -30,9 +30,7 @@ embedded-svc = { version = "0.29", features = ["experimental"] }
 esp-idf-hal = "0.48"
 # 0.54.2 initializes the WiFi task stack size on ESP-IDF 6.1.1.
 esp-idf-svc = { version = "0.54.2", features = ["alloc", "experimental"] }
-esp-idf-sys = { version = "0.39", features = ["binstart"] }
-# esp-idf-sys 0.39.0 checks for flock, which libc 0.2.192 removed on ESP-IDF.
-libc = "=0.2.191"
+esp-idf-sys = { version = "0.39.1", features = ["binstart"] }
 postcard = { version = "1.1", features = ["alloc", "use-crc"] }
 serde = "1.0"
 tokio = { version = "1.50", features = ["rt", "net", "io-util"] }

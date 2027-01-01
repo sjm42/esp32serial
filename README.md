@@ -89,7 +89,7 @@ cargo update --dry-run
 cargo outdated --root-deps-only
 ```
 
-`Cargo.lock` is committed for reproducible firmware builds. Compatible lockfile updates can be applied with `cargo update`; semver-incompatible crate upgrades should be checked with a normal build before committing. `libc` is pinned for ESP-IDF; see the comment in `Cargo.toml`.
+`Cargo.lock` is committed for reproducible firmware builds. Compatible lockfile updates can be applied with `cargo update`; semver-incompatible crate upgrades should be checked with a normal build before committing.
 
 ## Configuration
 

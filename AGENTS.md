@@ -13,7 +13,7 @@ This repository is a single Rust crate for ESP32 serial-to-TCP firmware.
 - `make_ota_image_c3`, `make_ota_image_wroom32`: helper scripts for generating OTA images.
 
 ## Build, Test, and Development Commands
-Use the Rust toolchain from `rust-toolchain.toml` and an ESP-IDF environment. Both targets use Espressif's `esp` toolchain and ESP-IDF v6.1.1, set in `.cargo/config.toml`. Keep the `libc` pin; see the comment in `Cargo.toml`.
+Use the Rust toolchain from `rust-toolchain.toml` and an ESP-IDF environment. Both targets use Espressif's `esp` toolchain and ESP-IDF v6.1.1, set in `.cargo/config.toml`.
 
 - `cargo build -r`: build firmware for the default target/feature (`esp32-c3`).
 - `./flash_c3`: build, flash, and monitor the default ESP32-C3 target via `cargo run -r`.

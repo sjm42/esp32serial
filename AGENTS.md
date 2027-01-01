@@ -46,6 +46,13 @@ There is no dedicated `tests/` directory currently. Add unit tests near the code
 - Name tests by behavior, e.g. `loads_default_config`, `rejects_bad_crc`.
 - Run `cargo test --no-run` locally before submitting changes. Plain `cargo test` may invoke `espflash` and require an interactive terminal plus attached hardware.
 
+## Changelog & Releases
+Keep `CHANGELOG.md` up to date in the same commit as the change it describes.
+
+- Add changes that users notice under `## [Unreleased]`, grouped under `### Added`, `### Changed`, `### Fixed` or `### Removed`. Describe the effect on the user, not the implementation.
+- Say so if an upgrade needs action, such as a USB flash. A change to the fields of `MyConfig` makes saved settings unreadable, so mention that too.
+- For a release, bump `version` in `Cargo.toml`, run `cargo build` to refresh `Cargo.lock`, and move the Unreleased entries under a new `## [x.y.z] - YYYY-MM-DD` heading. Leave an empty `## [Unreleased]` section at the top and update the links at the end of the file.
+
 ## Commit & Pull Request Guidelines
 Recent history uses short, imperative commit subjects (for example, `cargo update`, `Update readme & stuff`). Keep commits focused and messages concise.
 
